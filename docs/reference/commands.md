@@ -1,53 +1,38 @@
-# Commands
+# Command mode
 
-[Getting Started](../getting-started/installation.md) · [Guide](../guide/usage.md) · [Reference](commands.md)
+[Documentation](../index.md) · [Getting started](../getting-started/quick-start.md)
+· [User guide](../guide/visual-mode.md) · **Reference**
 
-## `jerd`
+Every screen has a direct command behind it, if you'd rather type exactly what
+you want.
 
-Open the interactive home screen from an initialized project.
-
-```bash
-jerd
-```
-
-If the current directory is not initialized, this starts the init flow.
-
-## `jerd init [directory]`
-
-Initialize a journal project.
+## Start a journal
 
 ```bash
 jerd init
-jerd init .
 jerd init my-journal
 ```
 
-When no directory is provided, Jerd creates a `jerd` directory under the current
-directory. Passing `.` currently follows the same default and also targets a
-`jerd` directory. Passing another name initializes that directory.
+Leave off the folder name and Jerd calls it `jerd`. Either way, it'll ask for
+your name and your preferred editor, then save your answers for next time.
 
-## `jerd new`
-
-Ask for today's mood, then open today's entry in your editor. Pass a mood to
-skip the check-in screen.
+## Write today's entry
 
 ```bash
 jerd new
-jerd new --mood calm
-jerd new -mood calm
-jerd new -m happy
 ```
 
-Entries are saved in replace mode for the current day, so editing an existing
-entry updates that day's Markdown file. The selected mood is saved in the
-entry frontmatter. Valid mood values are `calm`, `happy`, `sad`, `anxious`, and
-`angry`. If the mood is misspelled, Jerd opens a selector so you can choose the
-correct mood.
+You'll be asked how you're feeling — calm, happy, sad, anxious, or angry — then
+your editor opens. To skip the question:
 
-## `jerd open <date>`
+```bash
+jerd new --mood calm
+```
 
-Open an existing entry directly in your editor without opening the interactive
-TUI.
+If today's entry already exists, `jerd new` reopens it rather than starting a
+second one.
+
+## Reopen a specific entry
 
 ```bash
 jerd open today
@@ -55,65 +40,36 @@ jerd open yesterday
 jerd open 2026-07-07
 ```
 
-The date argument supports `today`, `yesterday`, or an ISO date in
-`YYYY-MM-DD` format. This command only opens existing entries. If the selected
-date does not have an entry, Jerd exits with an error and does not create a new
-file. Use `jerd new` to create or mood-check today's entry.
+Jerd understands relative dates like `today`, `yesterday`, and `3 days ago`,
+alongside exact ones. This only works on entries that already exist — use
+`jerd new` to create today's.
 
-## `jerd find [search term]`
-
-Open the interactive search screen.
+## Search your journal
 
 ```bash
 jerd find
 jerd find "work notes"
-jerd find today
-jerd find 2026-05-31
+jerd find yesterday
 ```
 
-When a search term is provided, Jerd opens the find screen with the input
-already populated and the results filtered. Quoted and unquoted multi-word
-queries are supported.
+Jerd searches your writing, tags, dates, and file paths all at once. Leave it
+blank to see your most recent entries. As with `jerd open`, relative dates work
+here too.
 
-Use Enter to open the selected result in your editor.
-
-## `jerd cal`
-
-Open the current month calendar.
+## Browse by calendar
 
 ```bash
 jerd cal
 ```
 
-Use Enter to open the selected day when that day has an entry.
-
-## `jerd mood`
-
-Open the mood graph. Pass a short month and year to start on that month.
+## Check your moods
 
 ```bash
 jerd mood
 jerd mood jul 2026
 ```
 
-Days with moods are colored and include the mood short form, such as `07-H` or
-`12-X`. Use left and right arrows to move between months.
+Add a month and year to jump straight there.
 
-## `--screen`
-
-Render a specific internal screen. This is mainly useful for development and
-testing.
-
-```bash
-jerd --screen=home
-jerd --screen=find
-jerd --screen=mood-tracker
-```
-
-Supported values are `home`, `calendar`, `find`, `mood-check-in`,
-`mood-tracker`, `init`, `project-init`, and `new-entry`.
-
-## Navigation
-
-**Previous:** [Configuration](../guide/configuration.md)  
-**Next:** [File Structure](file-structure.md)
+- **Previous:** [Visual mode](../guide/visual-mode.md)
+- **Next:** [Tagging entries](../guide/tagging-entries.md)

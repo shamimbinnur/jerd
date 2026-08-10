@@ -1,66 +1,21 @@
-# File Structure
+# Where it all lives
 
-[Getting Started](../getting-started/installation.md) · [Guide](../guide/usage.md) · [Reference](commands.md)
+[Documentation](../index.md) · [Getting started](../getting-started/quick-start.md)
+· [User guide](../guide/visual-mode.md) · **Reference**
 
-Jerd stores journals as plain Markdown files grouped by year and month name.
-
-## Project Layout
+Your journal is just a folder. Entries sit under a year and month, named by
+date:
 
 ```text
-jerd/
+my-journal/
   jerd.config.json
   2026/
-    june/
-      2026_june_04.md
+    07/
+      2026-07-28.md
 ```
 
-## Entry Paths
+No database, nothing hidden. Open it in any text editor, put it in Git, back it
+up however you already back things up.
 
-New entries use this path format:
-
-```text
-YYYY/month-name/YYYY_month-name_DD.md
-```
-
-For example:
-
-```text
-2026/june/2026_june_04.md
-```
-
-Month directory names are lowercase English names: `january`, `february`,
-`march`, and so on.
-
-## Entry Content
-
-Entries are Markdown. Mood is stored in YAML-style frontmatter when a mood is
-selected:
-
-```markdown
----
-mood: calm
----
-
-Today I wrote from the terminal.
-```
-
-Search also reads optional frontmatter tags. Inline and list-style tags are
-recognized:
-
-```markdown
----
-tags: [work, planning]
----
-```
-
-```markdown
----
-tags:
-  - work
-  - planning
----
-```
-
-## Navigation
-
-**Previous:** [Commands](commands.md)
+- **Previous:** [Tagging entries](../guide/tagging-entries.md)
+- **Back to:** [Documentation](../index.md)

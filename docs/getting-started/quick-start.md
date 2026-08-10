@@ -1,62 +1,45 @@
-# Quick Start
+# Quick start
 
-[Getting Started](installation.md) · [Guide](../guide/usage.md) · [Reference](../reference/commands.md)
+[Documentation](../index.md) · **Getting started** · [User guide](../guide/visual-mode.md)
+· [Reference](../reference/commands.md)
 
-## 1. Initialize a Journal Project
+Three steps and you're writing.
+
+## 1. Install it
+
+```bash
+npm install --global jerd
+```
+
+_Just want to try it first? `npx jerd init` works too._
+
+## 2. Initialize Jerd
 
 ```bash
 jerd init
 ```
 
-By default, this creates a `jerd` directory under your current directory and
-walks you through project setup. Enter your name when prompted; Jerd writes it
-to `jerd.config.json`.
+Jerd will ask for your name, ask you to pick an editor, and create a folder
+called `jerd` to hold everything.
 
-To choose another project directory:
-
-```bash
-jerd init my-journal
-```
-
-## 2. Move Into the Project
+## 3. Write
 
 ```bash
 cd jerd
-```
-
-If you initialized a custom directory, move into that directory instead.
-
-## 3. Write Today's Entry
-
-```bash
-jerd new
-```
-
-Jerd asks for a mood, opens your editor, and saves the result as a Markdown file
-for today's date.
-
-To skip the mood prompt, pass one directly:
-
-```bash
-jerd new --mood calm
-```
-
-## 4. Use the Home Screen
-
-Run Jerd with no command from an initialized project:
-
-```bash
 jerd
 ```
 
-The home screen provides these shortcuts:
+This opens Jerd's menu. Press `w` to start a new entry, choose a mood, write in
+your editor, then save and close. Jerd automatically files it under today's
+date.
 
-- `w` opens mood check-in, then starts writing.
-- `f` opens search.
-- `c` opens the current month calendar.
-- `m` opens the mood graph.
+Come back any day, run `jerd` again, and press `f` to find your existing
+entries. That's the whole rhythm.
 
-## Navigation
+## Shortcuts
 
-**Previous:** [Installation](installation.md)  
-**Next:** [Usage](../guide/usage.md)
+- `jerd new` skips the menu and drops you straight into a new entry.
+- `jerd open [today/yesterday/2026-07-02]` opens an existing entry.
+
+- **Previous:** [Documentation](../index.md)
+- **Next:** [Installation](installation.md)

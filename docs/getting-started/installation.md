@@ -1,50 +1,35 @@
 # Installation
 
-[Getting Started](installation.md) · [Guide](../guide/usage.md) · [Reference](../reference/commands.md)
+[Documentation](../index.md) · **Getting started** · [User guide](../guide/visual-mode.md)
+· [Reference](../reference/commands.md)
 
-## Requirements
+## Prerequisites
 
-Jerd requires Node.js 24.18.0 or newer.
+- **Node.js** 24.18.0 or newer. Check your version with `node -v`, and update if
+  you're behind.
+- **A terminal editor** — `nano`, `vim`, or `neovim`. Jerd opens entries in one
+  of these to write. If you don't set a preference, Jerd falls back to Vim, so
+  make sure at least one editor is installed and available on your `PATH`.
 
-## Install Globally
+## Install
 
 ```bash
-npm install --global jerd
+npm install -g jerd
 ```
 
-After installation, verify the CLI is available:
+Confirm it worked:
 
 ```bash
 jerd --help
 ```
 
-## Local Development
+## Choosing your editor
 
-From the repository root:
+Jerd picks an editor in this order:
 
-```bash
-nvm use
-npm install
-npm run build
-node dist/cli.js --help
-```
+1. Your `EDITOR` environment variable, if set.
+2. The editor set in your journal config.
+3. Vim, as a default.
 
-During development you can keep TypeScript compiling in watch mode:
-
-```bash
-npm run dev
-```
-
-## Editor Setup
-
-Jerd opens entries in your terminal editor. It resolves the editor in this order:
-
-1. The `EDITOR` environment variable.
-2. The `editor` value in `jerd.config.json`.
-3. `vim` as the runtime fallback.
-
-The generated project config currently defaults `editor` to `nvim`.
-
-## Navigation
-
-**Next:** [Quick Start](quick-start.md)
+- **Previous:** [Quick start](quick-start.md)
+- **Next:** [Visual mode](../guide/visual-mode.md)
