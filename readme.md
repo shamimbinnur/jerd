@@ -4,7 +4,7 @@ _A zero-friction, terminal-first tool for keeping a daily journal._
 
 [Website](https://jerd.eitt.io/)
 
-![Jerd CLI demo](assets/jerd-demo.gif)
+![Jerd CLI demo](https://raw.githubusercontent.com/shamimbinnur/jerd/main/assets/jerd-demo.gif)
 
 ## Documentation
 
